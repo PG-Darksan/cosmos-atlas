@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宇宙・天体アトラス（Cosmos Atlas）— 惑星・星雲・銀河雲・ブラックホール図鑑＆動く宇宙実験室</title>
+  <meta
+    name="description"
+    content="太陽系の全惑星・衛星から、散光星雲・暗黒星雲・惑星状星雲・超新星残骸（銀河雲）、渦巻・楕円銀河、恒星の一生、ブラックホールと宇宙のスケールまでを、美しい天体ビジュアルと動くシミュレーション・比較ラボ・クイズ＆用語辞書で深く学べる無料Webサイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="宇宙・天体アトラス（Cosmos Atlas）— 惑星・星雲・銀河雲の総合図鑑" />
+  <meta
+    property="og:description"
+    content="太陽系の惑星・星雲（銀河雲）・銀河・恒星の生涯・ブラックホールを、動く太陽系シミュレーター、銀河形態シミュレーター、惑星比較＆宇宙スケール実験室で体感しながら学べる宇宙解説サイト。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/cosmos-atlas/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/cosmos-atlas/assets/hero-cosmos.jpg" />
+  <link rel="canonical" href="https://pg-darksan.github.io/cosmos-atlas/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       Sticky Site Header
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">宇宙・天体アトラス</span>
+          <span class="brand-sub">Cosmos Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="#planets">太陽系・惑星</a>
+        <a class="nav-link" href="#nebulae">星雲・銀河雲</a>
+        <a class="nav-link" href="#galaxies">銀河・大規模構造</a>
+        <a class="nav-link" href="#stars-bh">恒星・BH</a>
+        <a class="nav-link" href="#labs">宇宙実験室</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-visitor-chip" id="header-visitor-chip" title="サイト累計来客数">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </div>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="天体・用語を検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="ダーク・ライトテーマ切替" title="テーマ切替">
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" style="display:none;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="メニューを開く"
+          aria-expanded="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <div class="mobile-nav-grid">
+        <a class="nav-link" href="#planets">太陽系・惑星</a>
+        <a class="nav-link" href="#nebulae">星雲・銀河雲</a>
+        <a class="nav-link" href="#galaxies">銀河・大規模構造</a>
+        <a class="nav-link" href="#stars-bh">恒星・BH</a>
+        <a class="nav-link" href="#labs">宇宙実験室</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <section class="hero" aria-label="宇宙・天体アトラス 導入">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="./assets/hero-cosmos.jpg" alt="" fetchpriority="high" />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-kicker">OBSERVATORY ENCYCLOPEDIA · COSMOS ATLAS</p>
+          <h1 class="hero-title">惑星から星雲、銀河の果てまで。<br />138億年の宇宙を旅する図鑑。</h1>
+          <p class="hero-lead">
+            太陽系を巡る8つの惑星と氷の衛星、星が生まれ還っていく色鮮やかな星雲（銀河雲）、数千億の星が集う渦巻銀河・楕円銀河、そして時空を曲げるブラックホールまで。科学データと動く天体シミュレーションで、宇宙の成り立ちを立体的に解き明かします。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#planets">太陽系シミュレーターを見る</a>
+            <a class="btn btn-secondary" href="#nebulae">星雲・銀河雲の図鑑へ</a>
+            <a class="btn btn-secondary" href="#labs">宇宙スケール比較ラボ</a>
+          </div>
+
+          <div class="hero-metrics" aria-label="宇宙の基本データ">
+            <div>
+              <span class="hero-metric-num">138億年</span>
+              <span class="hero-metric-label">宇宙の推定年齢</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">930億光年</span>
+              <span class="hero-metric-label">観測可能な宇宙の直径</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">約 2兆個</span>
+              <span class="hero-metric-label">宇宙に存在する銀河数</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">8惑星＋12星雲</span>
+              <span class="hero-metric-label">本図鑑の詳細解説</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 01: Solar System & Planets
+         ====================================================================== -->
+    <section class="chapter" id="planets">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · SOLAR SYSTEM &amp; PLANETS</p>
+          <h2 class="chapter-title">太陽系の惑星と衛星 — 岩石・ガス・氷が織りなす世界</h2>
+          <p class="chapter-intro">
+            約46億年前、分子雲の重力収縮から生まれた太陽とその周囲の原始惑星系円盤。太陽に近い内側では岩石と金属の<strong>地球型惑星</strong>（水星・金星・地球・火星）が、遠い外側では水素や氷を大量に集めた<strong>巨大ガス惑星</strong>（木星・土星）と<strong>巨大氷惑星</strong>（天王星・海王星）が誕生しました。
+          </p>
+        </div>
+
+        <!-- Live Solar System Orrery -->
+        <div class="orrery-shell" aria-label="太陽系リアルタイム軌道シミュレーター">
+          <div class="orrery-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="pill-btn is-active" data-orrery-view="all">全体表示（全8惑星）</button>
+              <button type="button" class="pill-btn" data-orrery-view="inner">内惑星ズーム（水〜火）</button>
+              <button type="button" class="pill-btn" data-orrery-view="outer">外惑星ズーム（木〜海）</button>
+            </div>
+            <div class="toolbar-group">
+              <label class="range-inline" for="orrery-speed-slider">
+                <span>時間速度</span>
+                <input type="range" id="orrery-speed-slider" min="4" max="240" value="48" />
+                <span class="mono" id="orrery-speed-val">48日/秒</span>
+              </label>
+              <button type="button" class="pill-btn" id="orrery-pause-btn">一時停止</button>
+            </div>
+          </div>
+          <div class="orrery-stage">
+            <canvas id="orrery-canvas" class="orrery-canvas" aria-label="太陽系の惑星公転シミュレーション"></canvas>
+            <div class="orrery-hud mono">
+              <span>経過：<strong id="orrery-hud-days">0 日</strong></span>
+              <span>選択中：<strong id="orrery-hud-selected">地球（1.00 AU）</strong></span>
+              <span>※ 惑星をクリックすると下の詳細図鑑と連動します</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Planet Dossier -->
+        <h3 class="sub-heading">太陽系天体ドシエ（天体をクリックして切替）</h3>
+        <div class="planet-strip" id="planet-strip" role="tablist" aria-label="太陽系天体一覧"></div>
+        <div class="card planet-dossier" id="planet-dossier" aria-live="polite"></div>
+
+        <!-- Cassini Saturn Plate & Ocean Moons -->
+        <div class="editorial-plate">
+          <div class="editorial-plate-media">
+            <img src="./assets/saturn-vista.jpg" alt="カッシーニ探査機視点の土星と美しい氷のリング、カッシーニの間隙" loading="lazy" decoding="async" />
+            <span class="editorial-plate-caption">RING SYSTEM · SATURN &amp; ICY MOONS</span>
+          </div>
+          <div class="editorial-plate-body">
+            <p class="chapter-eyebrow" style="margin-bottom:6px;">PLANETARY RINGS &amp; OCEAN WORLDS</p>
+            <h3>リングの惑星と「地下海」を秘めた氷の衛星たち</h3>
+            <p>
+              木星・土星・天王星・海王星の4つの巨大惑星はいずれも環（リング）を持ちますが、中でも土星のリングは幅28万kmに対して厚さわずか数十メートルという驚異的な薄さで、99%以上が純粋な水の氷粒でできています。
+            </p>
+            <p style="margin-bottom:0;">
+              さらに近年の探査により、太陽から遠く凍りついた巨大惑星の衛星の地下に、惑星の潮汐力によって温められた<strong>広大な液体の海（地下海）</strong>が存在することがわかり、地球外生命探査の主戦場となっています。
+            </p>
+          </div>
+        </div>
+
+        <div class="moon-highlights">
+          <article class="moon-card">
+            <span class="moon-card-parent">JUPITER MOON · 木星の衛星</span>
+            <h4>エウロパ（Europa）</h4>
+            <p>厚さ15〜25kmの氷殻の下に、地球の全海洋の約2倍もの水量を持つ塩水の地下海が広がると推定されています。NASAの探査機「エウロパ・クリッパー」による精密調査が進行中です。</p>
+          </article>
+          <article class="moon-card">
+            <span class="moon-card-parent">SATURN MOON · 土星の衛星</span>
+            <h4>タイタン（Titan）</h4>
+            <p>太陽系の衛星で唯一、地球より濃い窒素大気（1.45気圧）を持ち、-179℃の極寒の世界で液体メタンの雲・雨・川・湖が循環する「もう一つの地球」のような世界です。</p>
+          </article>
+          <article class="moon-card">
+            <span class="moon-card-parent">SATURN MOON · 土星の衛星</span>
+            <h4>エンケラドス（Enceladus）</h4>
+            <p>南極の氷の裂け目「タイガーストライプ」から水蒸気・有機分子・ケイ酸塩微粒子が宇宙空間へ間欠泉のように噴出しており、海底熱水噴出孔の存在が強く示唆されています。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 02: Nebulae & Galactic Clouds (星雲・銀河雲)
+         ====================================================================== -->
+    <section class="chapter alt-band" id="nebulae">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · NEBULAE &amp; INTERSTELLAR CLOUDS</p>
+          <h2 class="chapter-title">星雲・銀河雲の世界 — 星が誕生し、宇宙へ還る光と塵の雲</h2>
+          <p class="chapter-intro">
+            夜空に淡く霞んで見える雲状の天体。その正体は、水素やヘリウムのガスと微細な星間塵が集まった<strong>星雲（Nebula）</strong>です。星を生み出す「ゆりかご」から、星が最期に描き出す「光の繭」や「超新星爆発の衝撃波」まで、宇宙の物質循環の現場を5つの分類で読み解きます。
+          </p>
+        </div>
+
+        <!-- Clarifying "銀河雲" / Nebula vs Galaxy History -->
+        <div class="note-callout">
+          <span class="note-callout-tag">知っておきたい言葉の違い</span>
+          <div>
+            <h3>「星雲」「銀河」「銀河雲」はどう違うのか？</h3>
+            <p>
+              かつて19世紀〜20世紀初頭、望遠鏡の性能では天の川銀河の内部にあるガス雲（<strong>散光星雲・惑星状星雲</strong>）も、数百万光年彼方にある別の巨大恒星集団（<strong>アンドロメダ銀河など</strong>）も、同じようにぼんやりした雲に見えたため、両者を区別せず「星雲（渦巻星雲・系外星雲）」や「銀河雲」と呼んでいました。1924年にエドウィン・ハッブルがアンドロメダまでの距離を測定して初めて、<strong>銀河の内部に漂うガスと塵の雲＝「星雲（Nebula）」</strong>、<strong>数千億個の星と星雲ごと抱え込む巨大な島宇宙＝「銀河（Galaxy）」</strong>と明確に区別されるようになったのです。本サイトでは両方を詳しく解説します。
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Nebula Types Visual Grid -->
+        <div class="nebula-types-grid" id="nebula-types-grid"></div>
+
+        <!-- Famous 12 Nebulae Filterable Catalog -->
+        <div id="nebulae-catalog">
+          <div class="filter-bar">
+            <h3 class="sub-heading" style="margin:0;">名作星雲カタログ 12選</h3>
+            <div class="toolbar-group" role="group" aria-label="星雲タイプフィルタ">
+              <button type="button" class="pill-btn is-active" data-nebula-filter="all">すべて（12）</button>
+              <button type="button" class="pill-btn" data-nebula-filter="emission">散光星雲</button>
+              <button type="button" class="pill-btn" data-nebula-filter="reflection">反射星雲</button>
+              <button type="button" class="pill-btn" data-nebula-filter="dark">暗黒星雲</button>
+              <button type="button" class="pill-btn" data-nebula-filter="planetary">惑星状星雲</button>
+              <button type="button" class="pill-btn" data-nebula-filter="supernova">超新星残骸</button>
+            </div>
+          </div>
+          <div class="catalog-grid" id="nebula-catalog-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SPONSOR BANNER 1: HisatorNotebook (Native Editorial PR Card)
+         ====================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div>
+            <div class="sponsor-head">
+              <img class="sponsor-logo" src="./assets/hisator-logo.png" width="52" height="52" alt="HisatorNotebook アプリアイコン" decoding="async" />
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;flex-wrap:wrap;">
+                  <span class="sponsor-pr-badge">PR · 広告</span>
+                  <span class="sponsor-meta-text">Windows 10/11 ・ Android 対応 ・ 30言語対応</span>
+                </div>
+                <strong style="font-size:0.96rem;">HisatorNotebook — マップもノートも動画も 1 つに</strong>
+              </div>
+            </div>
+            <h3>宇宙の知識マップも、天体図鑑PDFも、天文解説動画も 1 つのワークスペースで整理。</h3>
+            <p>
+              惑星・星雲・銀河の体系をマインドマップで視覚的に整理しながら、2×2の4画面分割でPDFへの直接ペン書き込み・Markdownメモ・広告なしの動画学習・3大AI（ChatGPT / Gemini / Claude）をAPIキー不要で同時活用できるオールインワン・ノートアプリです。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ＆全体ミニマップ</li>
+              <li>PDF直接ペン書き込み＆Office閲覧編集</li>
+              <li>2分割・4画面分割ワークスペース</li>
+              <li>広告なしの集中動画プレイヤー</li>
+              <li>3大AI搭載＆317資格試験対策</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta-col">
+            <a
+              class="btn btn-warm"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-domain-note">hisator-notebook.com（無料版あり）</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         CHAPTER 03: Galaxies, Galaxy Clusters & Cosmic Web
+         ====================================================================== -->
+    <section class="chapter" id="galaxies">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · GALAXIES &amp; LARGE-SCALE STRUCTURE</p>
+          <h2 class="chapter-title">銀河と宇宙の大規模構造 — 数千億の星が集う「島宇宙」</h2>
+          <p class="chapter-intro">
+            銀河は、数億〜数兆個の恒星、星雲、星間ガス、そして目に見えない<strong>ダークマター（暗黒物質）</strong>が重力で結びついた巨大な天体システムです。エドウィン・ハッブルが提唱した形態分類を、動く3D回転シミュレーターで観察してみましょう。
+          </p>
+        </div>
+
+        <!-- Live Galaxy Morphology Simulator -->
+        <div class="galaxy-sim-layout">
+          <div class="canvas-panel">
+            <div class="canvas-panel-bar">
+              <span class="canvas-panel-title">LIVE GALAXY MORPHOLOGY SIMULATOR</span>
+              <span class="mono" style="font-size:0.74rem;color:#a9b6c8;">傾斜角：<strong id="galaxy-tilt-val" style="color:#ebc37c;">46°</strong></span>
+            </div>
+            <canvas id="galaxy-canvas" class="galaxy-canvas" aria-label="銀河の形態と回転のシミュレーション"></canvas>
+            <div style="padding:12px 18px;background:rgba(18,26,38,0.92);border-top:1px solid rgba(242,239,233,0.08);">
+              <div class="slider-control" style="margin-top:0;color:#c4cedc;">
+                <label for="galaxy-tilt-slider">観測角度（正面 ↔ 真横）</label>
+                <input type="range" id="galaxy-tilt-slider" min="8" max="84" value="46" />
+              </div>
+              <div class="slider-control" style="color:#c4cedc;">
+                <label for="galaxy-speed-slider">回転速度</label>
+                <input type="range" id="galaxy-speed-slider" min="0" max="24" value="10" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card galaxy-info-panel">
+            <div>
+              <div class="galaxy-type-tabs" id="galaxy-type-tabs" role="tablist" aria-label="銀河の形態分類選択"></div>
+              <div id="galaxy-type-info" aria-live="polite"></div>
+            </div>
+            <p style="margin:0;font-size:0.8rem;color:var(--text-muted);border-top:1px solid var(--hairline);padding-top:12px;">
+              ヒント：観測角度スライダーを 80° 付近まで上げると、ソンブレロ銀河（M104）のような「エッジオン（真横）」の美しい円盤構造が確認できます。
+            </p>
+          </div>
+        </div>
+
+        <!-- Galaxy Cluster & Gravitational Lensing Editorial Plate -->
+        <div class="editorial-plate" style="margin-bottom:36px;">
+          <div class="editorial-plate-media">
+            <img src="./assets/galaxy-cluster.jpg" alt="エッジオン銀河と周囲の伴銀河、銀河団の重力レンズ弧が輝くディープフィールド像" loading="lazy" decoding="async" />
+            <span class="editorial-plate-caption">DEEP FIELD · GALAXY CLUSTER &amp; GRAVITATIONAL LENSING</span>
+          </div>
+          <div class="editorial-plate-body">
+            <p class="chapter-eyebrow" style="margin-bottom:6px;">GRAVITATIONAL LENSING &amp; DARK MATTER</p>
+            <h3>銀河団がつくる「宇宙の天然望遠鏡」とダークマター</h3>
+            <p>
+              銀河は孤立して存在するのではなく、数十個が集まる「銀河群」、さらに数千個がひしめく「銀河団」を形成します。銀河団の凄まじい質量（その約8割以上は目に見えないダークマター）は周囲の時空を歪め、はるか背後にある初期宇宙の銀河の光を弧（アーク）状に引き伸ばして拡大する<strong>重力レンズ効果</strong>を引き起こします。
+            </p>
+            <p style="margin-bottom:0;">
+              ジェイムズ・ウェッブ宇宙望遠鏡は、この重力レンズを天然の拡大鏡として利用することで、ビッグバンからわずか数億年後に誕生した宇宙最古級の銀河たちの姿を捉えています。
+            </p>
+          </div>
+        </div>
+
+        <!-- Notable Galaxies Catalog -->
+        <h3 class="sub-heading">代表的な銀河カタログ 6選</h3>
+        <div class="catalog-grid" id="galaxy-catalog-grid"></div>
+
+        <!-- 5-Step Cosmic Hierarchy -->
+        <h3 class="sub-heading">宇宙の階層構造 — 私たちの「宇宙住所」</h3>
+        <div class="hierarchy-strip">
+          <div class="hierarchy-step">
+            <span class="hierarchy-step-num">LEVEL 01</span>
+            <h4>太陽系</h4>
+            <div class="hierarchy-step-scale">直径 約 100 AU</div>
+            <p>太陽と8惑星、衛星、小惑星帯、カイパーベルトが集う私たちのホーム。</p>
+          </div>
+          <div class="hierarchy-step">
+            <span class="hierarchy-step-num">LEVEL 02</span>
+            <h4>天の川銀河</h4>
+            <div class="hierarchy-step-scale">直径 約 10.5万光年</div>
+            <p>太陽系は中心から2.6万光年離れたオリオン腕に位置する棒渦巻銀河の一員。</p>
+          </div>
+          <div class="hierarchy-step">
+            <span class="hierarchy-step-num">LEVEL 03</span>
+            <h4>局部銀河群</h4>
+            <div class="hierarchy-step-scale">直径 約 1,000万光年</div>
+            <p>天の川銀河・アンドロメダ銀河・さんかく座銀河など80以上の銀河が集まる群れ。</p>
+          </div>
+          <div class="hierarchy-step">
+            <span class="hierarchy-step-num">LEVEL 04</span>
+            <h4>ラニアケア超銀河団</h4>
+            <div class="hierarchy-step-scale">直径 約 5.2億光年</div>
+            <p>おとめ座銀河団を含む約10万個の銀河が重力の大河のように合流する巨大構造。</p>
+          </div>
+          <div class="hierarchy-step">
+            <span class="hierarchy-step-num">LEVEL 05</span>
+            <h4>宇宙の網（Cosmic Web）</h4>
+            <div class="hierarchy-step-scale">直径 約 930億光年</div>
+            <p>超銀河団が泡の膜と糸（フィラメント）のように張り巡らされ、その間を超空洞が埋める。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 04: Stellar Lifecycle, Exoplanets & Black Holes
+         ====================================================================== -->
+    <section class="chapter alt-band" id="stars-bh">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · STELLAR EVOLUTION, EXOPLANETS &amp; BLACK HOLES</p>
+          <h2 class="chapter-title">恒星の一生・系外惑星・ブラックホール — 宇宙の循環と極限天体</h2>
+          <p class="chapter-intro">
+            星雲から生まれた恒星の運命は、誕生時の<strong>「質量」</strong>によって劇的に分岐します。穏やかに惑星状星雲を残す太陽の未来と、超新星爆発から中性子星・ブラックホールへ至る大質量星の壮絶な一生を比較してみましょう。
+          </p>
+        </div>
+
+        <div class="lifecycle-toggle" role="tablist" aria-label="恒星の質量コース選択">
+          <button type="button" class="pill-btn is-active" data-lifecycle-track="low">太陽質量級（0.8〜8 M☉）→ 惑星状星雲・白色矮星</button>
+          <button type="button" class="pill-btn" data-lifecycle-track="high">大質量星（8 M☉以上）→ 超新星爆発・中性子星／ブラックホール</button>
+        </div>
+
+        <div id="lifecycle-track-head" style="margin-bottom:16px;"></div>
+        <div class="lifecycle-track" id="lifecycle-track-grid"></div>
+
+        <div class="two-col-editorial">
+          <article class="feature-photo-card">
+            <img src="./assets/blackhole-accretion.jpg" alt="事象の地平面と輝く降着円盤・光子リングを描く超大質量ブラックホール" loading="lazy" decoding="async" />
+            <div class="feature-photo-body">
+              <p class="chapter-eyebrow" style="margin-bottom:6px;">RELATIVISTIC ASTROPHYSICS</p>
+              <h3>ブラックホール — 光さえ脱出できない時空の井戸</h3>
+              <p>
+                巨大な質量が極小の領域へ押し潰されることで、周囲の脱出速度が光速（秒速約30万km）を超えてしまう天体。その境界を<strong>事象の地平面（イベント・ホライズン）</strong>と呼びます。周囲のガスが猛烈な速度で吸い込まれる際に形成される<strong>降着円盤</strong>は、宇宙で最も明るく輝く天体現象（クエーサーなど）のエンジンです。
+              </p>
+              <ul class="fact-bullets">
+                <li><strong>恒星質量ブラックホール</strong>：大質量星の超新星爆発後に誕生（太陽の数倍〜数十倍）。</li>
+                <li><strong>超大質量ブラックホール</strong>：ほぼすべての大銀河の中心に鎮座。天の川銀河の「いて座A*（400万太陽質量）」や M87*（65億太陽質量）は直接撮像に成功。</li>
+                <li><strong>重力波観測</strong>：ブラックホール同士の合体が引き起こす時空のさざ波を LIGO・Virgo・KAGRA が捉えています。</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <p class="chapter-eyebrow" style="margin-bottom:6px;">WORLDS BEYOND THE SUN</p>
+              <h3 style="font-family:var(--font-serif);font-size:1.25rem;margin:0 0 12px;">系外惑星（Exoplanets）— 5,700個を超える異世界の惑星たち</h3>
+              <p style="font-size:0.91rem;color:var(--text-secondary);margin:0 0 16px;">
+                1995年にペガスス座51番星bが発見されて以来、太陽系以外にも無数の惑星系が存在することが明らかになりました。しかも太陽系には見当たらない奇妙なタイプの惑星が数多く見つかっています。
+              </p>
+
+              <div class="telemetry-grid" style="grid-template-columns:1fr 1fr;margin-bottom:18px;">
+                <div class="telemetry-item">
+                  <span class="telemetry-label">ホット・ジュピター</span>
+                  <span class="telemetry-val" style="font-size:0.82rem;">主星の至近距離を数日で公転する灼熱の巨大ガス惑星</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">スーパー・アース</span>
+                  <span class="telemetry-val" style="font-size:0.82rem;">地球の1.2〜2倍ほどの直径を持つ大型の岩石惑星</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">ミニ・ネプチューン</span>
+                  <span class="telemetry-val" style="font-size:0.82rem;">厚い水素・ヘリウム大気や深い海を持つ海王星型小型惑星</span>
+                </div>
+                <div class="telemetry-item">
+                  <span class="telemetry-label">ハビタブル候補</span>
+                  <span class="telemetry-val" style="font-size:0.82rem;">TRAPPIST-1e / プロキシマb / ケプラー186f など</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:16px 18px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);">
+              <h4 style="font-size:0.84rem;color:var(--gold);margin:0 0 6px;">どうやって何十光年も先の惑星を見つけるのか？</h4>
+              <p style="margin:0;font-size:0.85rem;color:var(--text-secondary);line-height:1.7;">
+                主流は2つ。惑星が恒星の前を横切る瞬間のわずかな減光を測る<strong>「トランジット法」</strong>と、惑星の重力で恒星がわずかにふらつくドップラー偏移を測る<strong>「視線速度法」</strong>です。現在JWSTは、トランジット時に惑星大気を透過する星光を分光し、水蒸気・メタン・二酸化炭素などの大気成分まで分析しています。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 05: Interactive Cosmic Labs
+         ====================================================================== -->
+    <section class="chapter" id="labs">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · INTERACTIVE COSMIC LABS</p>
+          <h2 class="chapter-title">動く宇宙実験室 — 惑星サイズ・重力比較 ＆ 宇宙スケール・ズーム</h2>
+          <p class="chapter-intro">
+            数字だけでは実感しにくい天体の大きさ、各惑星での体重、地球からの光速通信にかかる時間、そして地球から観測可能な宇宙の果てまで続く20桁のスケール差を、手を動かして体感してみましょう。
+          </p>
+        </div>
+
+        <div class="lab-tabs" role="tablist" aria-label="宇宙実験室タブ">
+          <button type="button" class="pill-btn is-active" data-lab-tab="compare">実験室 1：惑星サイズ・重力・体重・光速通信 比較</button>
+          <button type="button" class="pill-btn" data-lab-tab="scale">実験室 2：地球 → 930億光年 対数宇宙スケール・ズーム</button>
+        </div>
+
+        <!-- Lab 1: Planet Comparator -->
+        <div class="card lab-panel" id="lab-panel-compare">
+          <div class="compare-controls">
+            <div class="field-group">
+              <label for="compare-select-a">比較する天体 A</label>
+              <select class="select-field" id="compare-select-a"></select>
+            </div>
+            <div class="field-group">
+              <label for="compare-select-b">比較する天体 B</label>
+              <select class="select-field" id="compare-select-b"></select>
+            </div>
+            <div class="field-group">
+              <label for="compare-weight-input">地球での体重（kg）</label>
+              <input class="input-field mono" type="number" id="compare-weight-input" value="60" min="1" max="500" />
+            </div>
+          </div>
+
+          <div class="compare-canvas-wrap">
+            <canvas id="compare-canvas" class="compare-canvas" aria-label="2つの天体の大きさ比較ビジュアル"></canvas>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>比較項目</th>
+                  <th>天体 A</th>
+                  <th>天体 B</th>
+                </tr>
+              </thead>
+              <tbody id="compare-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lab 2: Logarithmic Cosmic Scale Zoom -->
+        <div class="lab-panel" id="lab-panel-scale" hidden>
+          <div class="scale-lab-grid">
+            <div class="canvas-panel">
+              <div class="canvas-panel-bar">
+                <span class="canvas-panel-title">LOGARITHMIC COSMIC SCALE EXPLORER</span>
+                <span class="mono" style="font-size:0.74rem;color:#a9b6c8;">10⁷ m → 10²⁷ m</span>
+              </div>
+              <canvas id="scale-canvas" class="scale-canvas" aria-label="対数宇宙スケール可視化"></canvas>
+              <div class="scale-slider-wrap">
+                <label for="scale-zoom-slider" style="font-size:0.82rem;color:#c4cedc;">スライダーを動かして宇宙をズームアウト</label>
+                <input type="range" id="scale-zoom-slider" min="0" max="9" step="1" value="0" />
+                <div class="scale-ticks">
+                  <span>地球</span>
+                  <span>太陽系</span>
+                  <span>星雲</span>
+                  <span>天の川</span>
+                  <span>超銀河団</span>
+                  <span>全宇宙</span>
+                </div>
+              </div>
+            </div>
+            <div class="card" id="scale-detail-card" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER 06: Astronomy Quiz & Searchable Glossary
+         ====================================================================== -->
+    <section class="chapter alt-band" id="quiz-glossary">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · QUIZ &amp; ASTRONOMICAL GLOSSARY</p>
+          <h2 class="chapter-title">宇宙検定クイズ ＆ 天文用語辞書</h2>
+          <p class="chapter-intro">
+            惑星・星雲・銀河・恒星進化の重要ポイントを確認できる全12問の4択クイズと、いつでもキーワード検索できる天文用語辞書（28語）を用意しました。
+          </p>
+        </div>
+
+        <h3 class="sub-heading" style="margin-top:0;">宇宙検定クイズ（全12問・解説付き）</h3>
+        <div class="card quiz-shell" id="quiz-stage" aria-live="polite"></div>
+
+        <div id="glossary-block" style="margin-top:52px;">
+          <h3 class="sub-heading">天文・宇宙用語辞書（全28語）</h3>
+          <div class="glossary-toolbar">
+            <div class="toolbar-group" role="group" aria-label="用語カテゴリフィルタ">
+              <button type="button" class="pill-btn is-active" data-glossary-cat="all">すべて</button>
+              <button type="button" class="pill-btn" data-glossary-cat="単位・距離">単位・距離</button>
+              <button type="button" class="pill-btn" data-glossary-cat="惑星">惑星</button>
+              <button type="button" class="pill-btn" data-glossary-cat="星雲">星雲</button>
+              <button type="button" class="pill-btn" data-glossary-cat="銀河・宇宙論">銀河・宇宙論</button>
+              <button type="button" class="pill-btn" data-glossary-cat="恒星・極限天体">恒星・BH</button>
+              <button type="button" class="pill-btn" data-glossary-cat="観測・物理">観測・物理</button>
+            </div>
+            <div class="glossary-search-box">
+              <label class="sr-only" for="glossary-filter-input">天文用語を検索</label>
+              <input
+                class="input-field"
+                type="search"
+                id="glossary-filter-input"
+                placeholder="用語を検索（例：星雲、光年、ハッブル、ダークマター…）"
+              />
+            </div>
+          </div>
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ====================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="46" height="46" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;flex-wrap:wrap;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem;color:var(--text-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>学んだ宇宙と天体の知識を「自分だけの星図マップ」にまとめませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF書き込み・広告なし動画学習・3大AI・4画面分割を1つに統合。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ========================================================================
+       Site Footer with Live Visitor Counter Panel
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">宇宙・天体アトラス</span>
+              <span class="brand-sub">Cosmos Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            太陽系の惑星・氷衛星から、散光星雲・暗黒星雲・惑星状星雲・超新星残骸（銀河雲）、ハッブル分類の銀河、恒星の生涯、ブラックホールと930億光年の宇宙スケールまでを、動くシミュレーションと図解でまとめた無料天文学習サイトです。
+          </p>
+        </div>
+
+        <!-- Live Visitor Counter Panel -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 宇宙・天体アトラス (Cosmos Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/cosmos-atlas" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="search-modal">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="global-search-input" id="search-modal-label">サイト内を検索</label>
+        <input
+          type="text"
+          id="global-search-input"
+          placeholder="惑星・星雲・銀河・天文用語を検索（例：土星、オリオン、アンドロメダ、ダークマター…）"
+          autocomplete="off"
+        />
+        <button type="button" class="icon-btn" id="close-search-btn" style="height:28px;padding:0 8px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./simulations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
