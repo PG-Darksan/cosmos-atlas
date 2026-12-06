@@ -2,7 +2,7 @@
 
 太陽系の惑星・衛星から、散光星雲・暗黒星雲・反射星雲・惑星状星雲・超新星残骸（銀河雲）、ハッブル分類による銀河・銀河団、恒星の一生、系外惑星、ブラックホール、そして930億光年の宇宙スケールまでを、天体ビジュアルと動くシミュレーションで楽しく学べる静的Webサイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/cosmos-atlas/
+- **公開URL（GitHub Pages）**: https://cosmos-atlas.hisator-notebook.com/
 - **構成**: 純粋な HTML / Vanilla CSS / Vanilla JavaScript（ビルド不要）
 
 ## 主な機能・コンテンツ
