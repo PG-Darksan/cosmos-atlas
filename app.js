@@ -700,7 +700,7 @@
               fbEl.hidden = false;
               fbEl.innerHTML = `
                 <strong style="color:${isCorrect ? "var(--emerald)" : "var(--terracotta)"};display:block;margin-bottom:4px;">
-                  ${isCorrect ? "正解！" : "惜しい！ 正解は " + String.fromCharCode(65 + item.answer) + " です。"}
+                  ${isCorrect ? "正解！" : "惜しい！ 正解は " + String.fromCharCode(65 + item.answer)}
                 </strong>
                 ${escHtml(item.explain)}
               `;
@@ -739,7 +739,7 @@
         });
 
         if (!filtered.length) {
-          glossaryGrid.innerHTML = `<p style="color:var(--text-muted);grid-column:1/-1;">該当する天文用語が見つかりませんでした。</p>`;
+          glossaryGrid.innerHTML = `<p style="color:var(--text-muted);grid-column:1/-1;">該当する天文用語なし</p>`;
           return;
         }
 
@@ -851,7 +851,7 @@
         : index.slice(0, 10);
 
       if (!hits.length) {
-        resultsEl.innerHTML = `<p style="padding:18px;color:var(--text-muted);text-align:center;margin:0;">一致する天体や用語が見つかりません。</p>`;
+        resultsEl.innerHTML = `<p style="padding:18px;color:var(--text-muted);text-align:center;margin:0;">一致する天体や用語なし</p>`;
         return;
       }
 
